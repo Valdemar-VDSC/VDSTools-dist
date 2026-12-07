@@ -1,0 +1,9 @@
+.DS_Store
+
+# Les fichiers joints aux releases sont assemblés ici par tools/release-public.sh
+# du dépôt privé, puis téléversés. Ils ne sont pas versionnés : une bibliothèque
+# compilée et une application pèsent lourd, et GitHub les sert déjà.
+dist/
+
+# Notes de chaque release, tirées des deux CHANGELOG par tools/release-public.sh.
+release-notes/

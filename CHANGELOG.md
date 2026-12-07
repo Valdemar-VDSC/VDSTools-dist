@@ -1,5 +1,95 @@
 # Journal des versions
 
+## 1.8.0 — 7 décembre 2026
+
+**Ajouts.**
+
+- **Le menu contextuel des barres latérales, sur la ligne visée** : `AttachMenu(menu)`,
+  `ClickedItem` et l'événement `ContextMenuOpening(item)`, sur `NativeSidebar` comme sur
+  `NativeOutlineSidebar`. Le clic droit ouvre le menu sur la ligne cliquée, entourée de l'anneau
+  du système, sans changer la sélection — comme dans le Finder. `ContextMenuOpening` précède
+  l'affichage, pour griser ou renommer des items ; `ClickedItem` se lit aussi dans le `Chosen` du
+  menu. Ctrl-Retour ouvre le même menu sur la ligne sélectionnée, quand la barre a le focus.
+- **Tout désélectionner** : `DeselectAll`, pour les deux barres latérales — quand la sélection
+  passe dans un autre volet. `SelectionChanged` part avec -1. Sur `NativeSidebar`,
+  `SelectedIndex = -1` fait de même ; un index négatif était jusqu'ici transmis tel quel à AppKit.
+- **Un symbole d'état en bout de ligne** : `SetTrailingSymbol`, pour les deux barres latérales —
+  « lecture seule », « hors ligne », là où le Finder met son bouton d'éjection, mais sans bouton.
+  En couleur d'étiquette secondaire, à gauche de la pastille s'il y en a une ; le libellé se
+  raccourcit d'autant. Chaîne vide = pas de symbole.
+- **Les dépôts sur les barres latérales** : `AcceptFileDrop`, `AcceptTextDrop`, `AcceptURLDrop` et
+  `AcceptDragType`, avec les événements `ShouldRefuseDrop` et `AcceptDrop(item, location,
+  pasteboard)`, pour les deux barres. Sur un item (`OnItem`), comme Mail range un message déposé
+  sur une boîte, ou sur la barre entière (`OnSidebar`), comme le Finder ajoute un dossier à sa
+  barre ; un refus sur l'item retombe sur la barre. `DragFiles`, `DragText` et `DragHasType` se
+  lisent aussi sur la barre, et les URL de référence du Finder (`file:///.file/id=…`) en sortent
+  en chemins réels. Des lignes d'une `NativeTableView` de la même application se déposent aussi —
+  sur un dossier, par exemple, comme on range des messages dans Mail.
+- **`NativeTreeSidebar`, la barre latérale en arbre** : des dossiers dans des dossiers, à toute
+  profondeur, comme les boîtes de Mail, avec des sections facultatives au premier niveau.
+  `AddItem(parent, …)` rend la poignée de l'item, toujours la même, valable où qu'on le déplace ;
+  `InsertItem`, `Remove` (avec la descendance), `MoveItem`, `ItemForTag`, le parcours par
+  `ChildCount`, `ChildAt` et `ParentOf`. **Le dépliage et la sélection sont retenus par
+  étiquette**, jamais par rang : ils survivent aux ajouts, aux déplacements et à une
+  reconstruction complète — `AutosaveName` les range seul dans les préférences, `SaveState` et
+  `RestoreState` les donnent en JSON. Replier un dossier garde l'état de ses sous-dossiers, comme
+  dans le Finder. **Réordonnancement par glisser** avec `AllowsReordering` : entre deux lignes ou
+  sur un dossier, qui s'ouvre ; `ShouldRefuseMove` peut refuser, `ItemMoved` suit. Tout ce que
+  savent les deux autres barres vaut ici : pastilles, symboles, menu contextuel, dépôts.
+- **Le pied de barre pour les trois barres** : `SetFooter` et `FooterClicked`, propres jusqu'ici à
+  `NativeSidebar`, valent aussi pour `NativeOutlineSidebar` et `NativeTreeSidebar`. Le code
+  existant ne change pas.
+- **Les bulles d'aide des barres latérales** : `SetToolTip`, pour les trois barres — dire au
+  survol pourquoi un item est verrouillé, ce que compte sa pastille. Sans bulle, un libellé
+  tronqué se lit en entier au survol, comme dans le Finder.
+- **Une barre d'outils façon macOS 26** : `SetImage` pose une image à soi sur un item, en gabarit
+  ou en couleurs ; `SetColoredIcon` colore un symbole SF (hiérarchique, palette, multicolore).
+  `NativeWindowChrome.RepresentedFile` met l'icône du fichier ou du dossier devant le titre. La recherche de la barre d'outils garde son historique sous la loupe (`SetRecentsMenu`), d'un
+  lancement à l'autre.
+- **Un champ de filtre dans le pied des barres latérales** : `SetFooterFilter` et l'événement
+  `FooterFilterChanged`, à côté du bouton de pied, qui devient rond.
+- **Encore dans les barres latérales** : un texte de détail en bout de ligne (`SetDetailText`) et un
+  petit bouton au bout d'un en-tête de section (`SetSectionAccessory`, `SectionAccessoryClicked`).
+- **Un texte dans une capsule de verre** : `NativeGlassEffectView.SetText`, centré, avec un symbole.
+- **`NativeInspectorView`, un inspecteur prêt à remplir** : des sections repliables, des rangées
+  « libellé + contrôle » alignées sans une coordonnée, le défilement, et un champ de recherche qui
+  masque les rangées qui ne lui répondent pas.
+- **Un éditeur de code** : `NativeTextView` gagne les numéros de ligne (`ShowLineNumbers`), des
+  barres de modification dans la marge (`SetLineMark`), la couleur d'une plage (`SetTextColor`),
+  une police de code (`SetCodeFont`) et la position du curseur (`CaretLine`, `CaretColumn`,
+  `SelectionChanged`).
+- **Des symboles à valeur variable** : `NativeSymbolEffect.SymbolImage` et une surcharge de
+  `NativeImageView.ShowSymbol` posent une valeur de 0 à 1 — `wifi` ou `speaker.wave.3`
+  n'allument que les couches sous ce seuil, une jauge sans rien dessiner (macOS 13).
+- **Changer de symbole en l'animant** : `NativeSymbolEffect.Replace` et
+  `NativeImageView.ReplaceSymbol`, avec l'énumération `Transitions` — dont `MagicReplace`, qui
+  trace la barre oblique de `bell` à `bell.slash` (macOS 14, `MagicReplace` 15). Sans animation
+  sous un système plus ancien.
+- **Masquer le curseur pendant la frappe** : `NativeCursor.HideUntilMouseMoves`, pour une zone
+  dessinée soi-même.
+- **Les menus gagnent** l'item alterné qui s'affiche en tenant Option (`AddAlternateItem`), un
+  raccourci clavier par item (`SetShortcut`, constantes `ModCommand`…), un titre en couleur,
+  gras ou italique (`SetTitleStyle`, `ClearTitleStyle`) et un titre composé dans un `StyledText`
+  (`SetStyledTitle`).
+- **Des fenêtres enfants** : `NativeWindowStyle.AddChildWindow`, `RemoveChildWindow`,
+  `ChildWindows` et `ParentWindow` — une palette qui suit sa fenêtre. Fermer le parent cache ses
+  enfants sans les fermer : les fermer dans son `Closing`.
+- **Le trait sous la barre de titre** : `NativeWindowStyle.SetTitlebarSeparator`. Il vaut pour
+  macOS 11 à 15 ; sous macOS 26 et suivants, le système ne le dessine plus.
+- **Une nouvelle fenêtre de démonstration**, un éditeur web en trois volets (⌘7).
+
+**Corrigé.**
+
+- **Un menu de barre d'outils en menu déroulant pur** (`NativeMenuToolbarItem`, `OpensMenuOnClick`)
+  montre maintenant sa première entrée ; AppKit la réservait au bouton.
+- **`ClearCellTextColor`** rend une cellule de table à sa couleur de texte ordinaire ; il fallait
+  reconstruire les lignes.
+- **La sélection grise des barres latérales**, `EmphasizedSelection = False` : en clair, le
+  libellé et l'icône passaient en blanc sur gris clair. Ils restent désormais noirs et en
+  couleur, comme dans le Finder. La pastille d'un item reste aussi lisible quand un dépôt le
+  surligne.
+- **Le pied de barre** : son symbole ne touche plus son libellé.
+
 ## 1.7.2 — 19 novembre 2026
 
 **Le filet, l'icône et le repli.** Trois retouches demandées après la 1.7.1. Aucune signature

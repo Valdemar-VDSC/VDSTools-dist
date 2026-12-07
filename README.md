@@ -45,7 +45,7 @@ La clé est envoyée **sous 24 heures** à compter du paiement.
 - [Référence développeur — français](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-fr.html) — [le fichier](docs/reference-fr.html)
 - [Developer reference — English](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-en.html) — [the file](docs/reference-en.html)
 
-Elle couvre les 105 classes, leurs énumérations, et surtout **67 pièges** : ceux qui ont coûté
+Elle couvre les 107 classes, leurs énumérations, et surtout **67 pièges** : ceux qui ont coûté
 cher, avec leur symptôme, qui presque toujours pointe ailleurs que la cause.
 
 L'application de démonstration en est le complément vivant : **34 pages**, chacune montrant un
@@ -53,24 +53,26 @@ sujet avec son extrait de code dans l'inspecteur, en français et en anglais. Un
 fenêtre, **Contrôles plaçables** (Cmd+4), consacre une page à chacun des 28 contrôles qu'on
 pose dans l'IDE, avec toutes ses options réglables à chaud. Une troisième, **Classeur - NSTable** (Cmd+5),
 montre la table de la 1.7.0 assemblée dans une fenêtre façon Mail : sections « Aujourd'hui »,
-vignettes, colonnes figées, largeurs qui suivent la fenêtre, menu au clic de cellule.
+vignettes, colonnes figées, largeurs qui suivent la fenêtre, menu au clic de cellule. **Arbre - NSOutlineView**
+(Cmd+6) range des dossiers dans des dossiers, comme les boîtes de Mail, et **Éditeur - macOS 26**
+(Cmd+7) assemble un éditeur de code en trois volets avec la barre d'outils de macOS 26.
 
 ## Ce que ça apporte
 
 Xojo ne donne accès ni à `NSToolbar`, ni à `NSSplitViewController`, ni à la barre latérale
 source-list, ni aux tableaux à cellules riches, ni aux onglets de fenêtre, ni au menu Fenêtre
-du système. VDSTools compte **105 classes**, réparties par rôle :
+du système. VDSTools compte **107 classes**, réparties par rôle :
 
 | Domaine | Classes | Contenu |
 |---|--:|---|
 | Noyau | 5 | Le pont vers le runtime Objective-C, le registre de propriétaires, l'hébergement des vues, les couleurs système |
 | Fenêtre | 3 | `NSSplitViewController` comme chrome de fenêtre, les onglets, le niveau et le comportement de fenêtre |
-| Barre latérale | 4 | Barre latérale plate ou hiérarchique, en style source-list |
+| Barre latérale | 5 | Barre latérale plate, hiérarchique ou en arbre, en style source-list |
 | Barre d'outils | 7 | `NSToolbar` et ses types d'items, personnalisation comprise |
 | Contrôles | 29 | Un contrôle AppKit par classe, du bouton à l'éditeur de texte riche |
 | Contrôles plaçables | 28 | Ceux qu'on **pose dans l'IDE** : quinze héritent d'un contrôle Xojo, treize hébergent un objet AppKit |
 | Surfaces | 9 | Popover, alerte, menus enrichis, vibrance, cadres, 3D |
-| Disposition | 3 | `NSGridView` et `NSStackView` — les deux contrôles qui suppriment les coordonnées —, et `NSScrollView` autour d'une vue à soi |
+| Disposition | 4 | `NSGridView` et `NSStackView` — les deux contrôles qui suppriment les coordonnées —, `NSScrollView` autour d'une vue à soi, et un inspecteur prêt à remplir |
 | Système | 17 | Barre de menus, panneaux de fichiers, QuickLook, Dock, curseurs, haptique, Finder |
 
 ## Prise en main

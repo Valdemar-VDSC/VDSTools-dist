@@ -1,5 +1,7 @@
 # Journal des versions
 
+*[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
+
 ## 1.8.0 — 7 décembre 2026
 
 **Ajouts.**

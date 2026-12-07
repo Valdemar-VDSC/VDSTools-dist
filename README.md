@@ -1,106 +1,105 @@
-![VDSTools — macOS natif pour Xojo, en Xojo pur](assets/banner-fr.png)
+![VDSTools — native macOS for Xojo, in pure Xojo](assets/banner-en.png)
 
-*[English version: [README.en.md](README.en.md)]*
+*[Version française : [README.fr.md](README.fr.md)]*
 
 # VDSTools
 
-Chrome de fenêtre, barre d'outils et contrôles **macOS natifs** pour Xojo — en Xojo pur.
-Aucun plugin, aucun framework externe, aucun Objective-C compilé : uniquement des `Declare`.
+Native macOS window chrome, toolbar and controls for Xojo — in pure Xojo.
+No plugin, no external framework, no compiled Objective-C: only `Declare`s.
 
-Cible **macOS 15** et au-delà. IDE Xojo minimum 2021r3.
+Targets **macOS 15** and later. Xojo IDE 2021r3 or newer.
 
-Ce dépôt porte la **documentation** et les **versions distribuées**. Le source de la
-bibliothèque n'y figure pas.
+This repository carries the **documentation** and the **released builds**. The library source is
+not part of it.
 
 ---
 
-## Télécharger
+## Download
 
-Tout est dans la [dernière version](../../releases/latest) :
+Everything is in the [latest release](../../releases/latest):
 
-| Fichier | Ce que c'est |
+| File | What it is |
 |---|---|
-| `VDSTools-x.y.z.xojo_library` | La bibliothèque compilée, à ajouter à un projet Xojo |
-| `VDSToolsDemoByLib.xojo_binary_project` | Le projet de démonstration, qui utilise la bibliothèque |
-| `VDSToolsDemo-x.y.z.zip` | L'application de démonstration, prête à lancer |
+| `VDSTools-x.y.z.xojo_library` | The compiled library, to add to a Xojo project |
+| `VDSToolsDemoByLib.xojo_binary_project` | The demo project, which uses the library |
+| `VDSToolsDemo-x.y.z.zip` | The demo application, ready to run |
 
-## Tarifs
+## Pricing
 
-| Licence | Prix | Ce qu'elle donne |
+| Licence | Price | What it grants |
 |---|--:|---|
-| **Bibliothèque compilée** | **60 € TTC** | La bibliothèque prête à l'emploi et ses mises à jour |
-| **Code source** | **240 € TTC** | Idem, plus le code source complet, modifiable pour un usage interne |
+| **Compiled library** | **€60 incl. VAT** | The ready-to-use library and its updates |
+| **Source code** | **€240 incl. VAT** | The same, plus the full source code, modifiable for internal use |
 
-Soit 50 € et 200 € hors taxes, TVA française de 20 % incluse — un professionnel établi dans l'UE
-hors de France est facturé hors taxes, sur communication de son numéro de TVA. Par développeur,
-applications illimitées, distribution sans redevance. L'achat se fait auprès de **store@vdsc.fr** ; les
-conditions complètes sont dans [CONDITIONS.md](CONDITIONS.md) — ou [en ligne](https://valdemar-vdsc.github.io/VDSTools-dist/conditions-fr.html).
+That is €50 and €200 excluding VAT, French VAT at 20% included — a business established in the
+EU outside France is invoiced net of tax, on production of its VAT number. Per developer,
+unlimited applications, royalty-free distribution. Orders go to **store@vdsc.fr**; the full terms are in
+[CONDITIONS.en.md](CONDITIONS.en.md) — or [online](https://valdemar-vdsc.github.io/VDSTools-dist/conditions-en.html).
 
-Le paiement se fait par **facture PayPal**, envoyée à la demande et réglable par carte. Indiquer
-le **nom du licencié**, tel qu'il devra être recopié dans le code, et l'adresse de facturation.
-La clé est envoyée **sous 24 heures** à compter du paiement.
+Payment is by **PayPal invoice**, sent on request and payable by card. State the **licensee name**,
+exactly as it will be copied into the code, and the billing address. The key is sent **within 24
+hours** of payment.
 
 ## Documentation
 
-- [Référence développeur — français](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-fr.html) — [le fichier](docs/reference-fr.html)
 - [Developer reference — English](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-en.html) — [the file](docs/reference-en.html)
+- [Référence développeur — français](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-fr.html) — [le fichier](docs/reference-fr.html)
 
-Elle couvre les 107 classes, leurs énumérations, et surtout **67 pièges** : ceux qui ont coûté
-cher, avec leur symptôme, qui presque toujours pointe ailleurs que la cause.
+It covers the 107 classes, their enumerations, and above all **67 traps**: the ones that cost
+dearly, each with its symptom — which almost always points somewhere other than the cause.
 
-L'application de démonstration en est le complément vivant : **34 pages**, chacune montrant un
-sujet avec son extrait de code dans l'inspecteur, en français et en anglais. Une seconde
-fenêtre, **Contrôles plaçables** (Cmd+4), consacre une page à chacun des 28 contrôles qu'on
-pose dans l'IDE, avec toutes ses options réglables à chaud. Une troisième, **Classeur - NSTable** (Cmd+5),
-montre la table de la 1.7.0 assemblée dans une fenêtre façon Mail : sections « Aujourd'hui »,
-vignettes, colonnes figées, largeurs qui suivent la fenêtre, menu au clic de cellule. **Arbre - NSOutlineView**
-(Cmd+6) range des dossiers dans des dossiers, comme les boîtes de Mail, et **Éditeur - macOS 26**
-(Cmd+7) assemble un éditeur de code en trois volets avec la barre d'outils de macOS 26.
+The demo application is its living counterpart: **34 pages**, each showing one subject with its
+code excerpt in the inspector, in French and English. A second window, **Placeable controls**
+(Cmd+4), devotes a page to each of the 28 controls you drop in the IDE, with every option
+adjustable live. A third, **NSTable Demo** (Cmd+5), shows the 1.7.0 table put together in a Mail-like
+window: “Today” sections, thumbnails, frozen columns, widths that follow the window, a menu on
+cell click. **Folder Tree Demo** (Cmd+6) nests folders in folders, like Mail’s mailboxes, and
+**macOS 26 Editor Demo** (Cmd+7) puts together a three-pane code editor with the macOS 26 toolbar.
 
-## Ce que ça apporte
+## What it brings
 
-Xojo ne donne accès ni à `NSToolbar`, ni à `NSSplitViewController`, ni à la barre latérale
-source-list, ni aux tableaux à cellules riches, ni aux onglets de fenêtre, ni au menu Fenêtre
-du système. VDSTools compte **107 classes**, réparties par rôle :
+Xojo exposes neither `NSToolbar`, nor `NSSplitViewController`, nor the source-list sidebar, nor
+view-based tables, nor window tabs, nor the system Window menu. VDSTools adds **107 classes**,
+grouped by role:
 
-| Domaine | Classes | Contenu |
+| Area | Classes | Contents |
 |---|--:|---|
-| Noyau | 5 | Le pont vers le runtime Objective-C, le registre de propriétaires, l'hébergement des vues, les couleurs système |
-| Fenêtre | 3 | `NSSplitViewController` comme chrome de fenêtre, les onglets, le niveau et le comportement de fenêtre |
-| Barre latérale | 5 | Barre latérale plate, hiérarchique ou en arbre, en style source-list |
-| Barre d'outils | 7 | `NSToolbar` et ses types d'items, personnalisation comprise |
-| Contrôles | 29 | Un contrôle AppKit par classe, du bouton à l'éditeur de texte riche |
-| Contrôles plaçables | 28 | Ceux qu'on **pose dans l'IDE** : quinze héritent d'un contrôle Xojo, treize hébergent un objet AppKit |
-| Surfaces | 9 | Popover, alerte, menus enrichis, vibrance, cadres, 3D |
-| Disposition | 4 | `NSGridView` et `NSStackView` — les deux contrôles qui suppriment les coordonnées —, `NSScrollView` autour d'une vue à soi, et un inspecteur prêt à remplir |
-| Système | 17 | Barre de menus, panneaux de fichiers, QuickLook, Dock, curseurs, haptique, Finder |
+| Core | 5 | The bridge to the Objective-C runtime, the owner registry, view hosting, system colours |
+| Window | 3 | `NSSplitViewController` as window chrome, tabs, window level and behaviour |
+| Sidebar | 5 | Flat, hierarchical or tree sidebar, source-list style |
+| Toolbar | 7 | `NSToolbar` and its item types, customisation sheet included |
+| Controls | 29 | One AppKit control per class, from the button to the rich text editor |
+| Placeable controls | 28 | The ones you **drop in the IDE**: fifteen inherit from a Xojo control, thirteen host an AppKit object |
+| Surfaces | 9 | Popover, alert, rich menus, vibrancy, boxes, 3D |
+| Layout | 4 | `NSGridView` and `NSStackView` — the two controls that do away with coordinates —, `NSScrollView` around a view of your own, and a ready-to-fill inspector |
+| System | 17 | Menu bar, file panels, QuickLook, Dock, cursors, haptics, Finder |
 
-## Prise en main
+## Getting started
 
-1. Ajouter la bibliothèque au projet Xojo.
-2. Poser la licence dans `App.Opening`, **avant** qu'une fenêtre ne soit habillée :
+1. Add the library to the Xojo project.
+2. Set the licence in `App.Opening`, **before** any window is dressed:
 
 ```xojo
-VDSLicence.SetLicence("Nom du licencié", "VDS01-XXXXXX-XXXXXX-XXXXXX-XXXXXX")
+VDSLicence.SetLicence("Licensee name", "VDS01-XXXXXX-XXXXXX-XXXXXX-XXXXXX")
 ```
 
-Le nom doit être recopié **exactement** tel qu'il figure sur la licence : il entre dans le
-calcul du code, une espace en trop suffit à le faire refuser.
+The name must be copied **exactly** as it appears on the licence: it goes into the code
+calculation, and one extra space is enough to have it refused.
 
-3. Habiller la fenêtre :
+3. Dress the window:
 
 ```xojo
 mChrome = New NativeWindowChrome
 mChrome.Install(mSidebar.BuildSidebarView(230, Self.Height), 230, 200, 340)
-mChrome.Title = "Mon application"
+mChrome.Title = "My application"
 ```
 
 ## Licence
 
-**L'exécution depuis l'IDE est libre** — le contrôle n'est même pas compilé sous l'IDE. Une
-application **construite** sans licence valide fonctionne, mais porte un filigrane.
+**Running from the IDE is free** — the check is not even compiled under the IDE. A **built**
+application without a valid licence runs, but carries a watermark.
 
-Les conditions d'utilisation figurent dans [CONDITIONS.md](CONDITIONS.md) — ou [en ligne](https://valdemar-vdsc.github.io/VDSTools-dist/conditions-fr.html).
+The terms are in [CONDITIONS.en.md](CONDITIONS.en.md) — or [online](https://valdemar-vdsc.github.io/VDSTools-dist/conditions-en.html).
 
 ---
 

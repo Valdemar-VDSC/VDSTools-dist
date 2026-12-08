@@ -2,6 +2,30 @@
 
 *[Version française : [CHANGELOG.md](CHANGELOG.md)]*
 
+## 1.8.1
+
+**Reordering the flat sidebar, and finding its order again.** Requested by a buyer after 1.8.0.
+No existing signature changes.
+
+- **`NativeSidebar` can be reordered by drag**: `AllowsReordering`, and the
+  `ShouldRefuseMove(item, index)` and `ItemMoved(item, index)` events, as on `NativeTreeSidebar`.
+  A row is dropped between two others, at AppKit's blue line, never onto one of them; `index` is
+  its final rank, headers and separators included. Headers and separators cannot be picked up,
+  nothing can be dropped above the first header, and the selected row stays selected, without
+  `SelectionChanged`. The drag type is private to each sidebar: drops from outside
+  (`AcceptDrop`) keep working alongside. Until now the buyer added these methods to the data
+  source themselves, where 1.8.0 put its own for drops.
+- **`NativeSidebar` keeps its order and selection**: `AutosaveName`, as on `NativeTreeSidebar`,
+  stores the state in the application's preferences and reads it back when the window opens.
+  `SaveState` and `RestoreState` now carry the order of the rows as well as the selected row, by
+  tag (`SetTag`) and never by rank: a row without a tag follows its neighbour, a page added since
+  keeps its place, a tag that has disappeared is ignored, and the old format still reads back.
+  Reading an order back does not raise `ItemMoved`.
+- **The demo**: the main window's sidebar can be reordered, each page staying in its section, and
+  reopens in the order and on the page where it was left.
+- **One more trap in the reference**, the 68th: a table only asks its drop question again when
+  the cursor enters a row.
+
 ## 1.8.0 — December 7, 2026
 
 **Added.**

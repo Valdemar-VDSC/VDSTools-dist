@@ -2,6 +2,30 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
+## 1.8.1
+
+**Réordonner la barre plate, et retrouver son ordre.** Demandé par un acheteur après la 1.8.0.
+Aucune signature existante ne change.
+
+- **`NativeSidebar` se réordonne au glisser** : `AllowsReordering`, et les événements
+  `ShouldRefuseMove(item, index)` et `ItemMoved(item, index)`, comme sur `NativeTreeSidebar`. Une
+  ligne se pose entre deux autres, au trait bleu d'AppKit, jamais sur l'une d'elles ; `index` est
+  son rang final, en-têtes et séparateurs compris. Les en-têtes et les séparateurs ne se
+  saisissent pas, rien ne se pose au-dessus du premier en-tête, et la ligne choisie reste
+  choisie, sans `SelectionChanged`. Le type de glisser est propre à chaque barre : les dépôts du
+  dehors (`AcceptDrop`) continuent à côté. L'acheteur greffait jusqu'ici ces méthodes lui-même
+  sur la source de données, où la 1.8.0 a mis les siennes pour les dépôts.
+- **`NativeSidebar` retient son ordre et sa sélection** : `AutosaveName`, comme sur
+  `NativeTreeSidebar`, range l'état dans les préférences de l'application et le relit à
+  l'ouverture. `SaveState` et `RestoreState` portent désormais l'ordre des lignes en plus de la
+  ligne choisie, par étiquette (`SetTag`) et jamais par rang : une ligne sans étiquette suit sa
+  voisine, une page ajoutée depuis garde sa place, une étiquette disparue est ignorée, et l'ancien
+  format se relit. Relire un ordre ne lève pas `ItemMoved`.
+- **La démonstration** : la barre de la fenêtre principale se réordonne, chaque page restant dans
+  sa section, et se rouvre dans l'ordre et sur la page où on l'a laissée.
+- **Un piège de plus dans la référence**, le 68ᵉ : une table ne repose sa question de dépôt qu'à
+  l'entrée dans une ligne.
+
 ## 1.8.0 — 7 décembre 2026
 
 **Ajouts.**

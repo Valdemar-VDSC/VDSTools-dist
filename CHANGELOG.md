@@ -2,7 +2,7 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
-## 1.8.1
+## 1.8.1 — 8 décembre 2026
 
 **Réordonner la barre plate, et retrouver son ordre.** Demandé par un acheteur après la 1.8.0.
 Aucune signature existante ne change.

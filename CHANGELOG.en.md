@@ -2,7 +2,7 @@
 
 *[Version française : [CHANGELOG.md](CHANGELOG.md)]*
 
-## 1.8.1
+## 1.8.1 — December 8, 2026
 
 **Reordering the flat sidebar, and finding its order again.** Requested by a buyer after 1.8.0.
 No existing signature changes.

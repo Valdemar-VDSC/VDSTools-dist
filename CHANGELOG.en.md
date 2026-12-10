@@ -2,6 +2,23 @@
 
 *[Version française : [CHANGELOG.md](CHANGELOG.md)]*
 
+## 1.8.2 — December 10, 2026
+
+**No more IDE crash when your project has its own `NSRect`, `NSSize`… structures.**
+Reported by a buyer, reproduced and fixed the same day.
+
+- **The `Cocoa` module's structures are renamed**: `NSRectVDS`, `NSSizeVDS`, `NSPointVDS`,
+  `NSRangeVDS`, `NSEdgeInsetsVDS` and `OSVersionVDS`, with the same fields. A project structure
+  using one of the old names — common in inherited declare collections — crashed the IDE on
+  Analyze or Run, even inside a Protected module and unused.
+- **What to change in your code**: only if you name these types, e.g.
+  `Var s As Cocoa.NSSize = grid.FittingSize` becomes `Cocoa.NSSizeVDS`. A whole-word Find &
+  Replace on the six names is enough. Affected functions: `FittingSize`, `VisibleRect`,
+  `CellFrame`, `ContentInsets`, `IntercellSpacing`, `ContentRect`, `MinimumSize`, `ViewFrame`,
+  `NativeDockTile.Size`.
+- **One more trap in the reference**, the 69th: why a single project structure is enough to bring
+  the IDE down, and why a Protected module doesn't help.
+
 ## 1.8.1 — December 8, 2026
 
 **Reordering the flat sidebar, and finding its order again.** Requested by a buyer after 1.8.0.

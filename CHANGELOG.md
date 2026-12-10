@@ -2,6 +2,24 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
+## 1.8.2 — 10 décembre 2026
+
+**Plus de plantage de l'IDE quand le projet a ses propres structures `NSRect`, `NSSize`…**
+Signalé par un acheteur, reproduit et corrigé le jour même.
+
+- **Les structures du module `Cocoa` changent de nom** : `NSRectVDS`, `NSSizeVDS`, `NSPointVDS`,
+  `NSRangeVDS`, `NSEdgeInsetsVDS` et `OSVersionVDS`, avec les mêmes champs. Une structure du
+  projet qui portait l'un des anciens noms — courant dans les collections de declares héritées —
+  faisait planter l'IDE à l'analyse ou au lancement, même rangée dans un module protégé et
+  inutilisée.
+- **À adapter dans votre code** : seulement si vous nommez ces types, par exemple
+  `Var s As Cocoa.NSSize = grille.FittingSize` devient `Cocoa.NSSizeVDS`. Un Rechercher/Remplacer
+  « mot entier » sur les six noms suffit. Les fonctions concernées : `FittingSize`, `VisibleRect`,
+  `CellFrame`, `ContentInsets`, `IntercellSpacing`, `ContentRect`, `MinimumSize`, `ViewFrame`,
+  `NativeDockTile.Size`.
+- **Un piège de plus dans la référence**, le 69e : pourquoi une simple structure du projet suffit à
+  faire tomber l'IDE, et pourquoi un module protégé n'y change rien.
+
 ## 1.8.1 — 8 décembre 2026
 
 **Réordonner la barre plate, et retrouver son ordre.** Demandé par un acheteur après la 1.8.0.

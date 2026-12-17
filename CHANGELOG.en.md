@@ -2,6 +2,138 @@
 
 *[Version française : [CHANGELOG.md](CHANGELOG.md)]*
 
+## 1.8.3
+
+**Seventeen new classes: a complete MapKit map, a PDF viewer, printing, text recognition, split
+panes, sheets.** No existing signature changes, but one behaviour does: read this before
+updating.
+
+**Read this before updating.**
+
+- **`NativeControlHost.Fill` sets the anchor's "Allow Tab Stop" to False.** This affects every
+  anchor and every placeable control: the Xojo anchor stayed in the tab order without ever handing
+  focus to the native view, which made an invisible stop on the Tab key. To keep the old
+  behaviour, set `AllowTabStop` back to True after `Fill`.
+- **The library is built with Xojo 2026r3.1** and works from Xojo 2025r3 to 2026r4. Measured: built
+  with 2026r4, it would no longer link in earlier versions. The trade-off: `Picture.Template`
+  support (below) is only active in the source edition compiled in Xojo 2026r4.
+
+**The map: `NativeMapView`**, with `NativeMapPin`, `NativeMapPlace` and `NativeMapRoute` (MapKit).
+
+- Region, camera (pitch, heading), zoom range, bounded panning area; standard, hybrid and
+  satellite styles, 3D elevation, traffic, points of interest by category, appearance.
+- Pins (colour, glyph, image, callout, (i) button, draggable, clustered, priority), circles,
+  polylines (dashed, geodesic) and polygons; zoom to show everything or chosen overlays.
+- Place search, with completion as you type (`Complete`, `CompletionsReady`); address to
+  coordinates and back; driving, walking and cycling directions, with alternatives, picked by
+  clicking their line (`OverlayClicked`).
+- GeoJSON import (`AddGeoJSON`): polygons with holes and islands, lines, points, and their
+  properties. MapKit provides no region or country outlines: a GeoJSON file brings them.
+- GPX: import (`AddGPX`), export (`ExportGPX`, `SaveGPX`) that keeps each point's elevation and
+  time, and elevation profile (`ElevationProfile`, `DrawElevationProfile`, `PointAlong`), with
+  ascent and descent.
+- Distance measuring: `Distance`, `PathLength`, `OverlayLength`, `FormatDistance`, and a mouse
+  ruler with draggable points.
+- Look Around: `FindLookAround` near a point or framed on a place found by search, the view set
+  inside the map, and its full-resolution image (`LookAroundSnapshot`).
+- User location and tracking (`CenterOnUser`, `LocationFailed`), snapshot with pins and overlays,
+  opening in Maps. For the location, the application declares `NSLocationUsageDescription` in
+  its Plist Entries and the location entitlement in its signature, as the demo does.
+
+**Documents, printing, text recognition.**
+
+- **`NativePDFView`** (PDFKit): pages, stepped or fitted zoom, two-up, search and highlighting,
+  thumbnails, printing.
+- **`NativePrint`**: print a view or save it as PDF — text reflowed, a table over several pages,
+  a Xojo canvas. A window in dark mode prints in the light appearance.
+- **`NativeTextRecognizer`** and **`NativeRecognizedText`** (Vision): read the text of a picture or a
+  file, look for a pattern such as a serial number, in accurate or fast mode, without blocking
+  the interface. **`NativeCameraView`** reads what the camera sees, live. It needs the camera
+  entitlement in the signature (Hardened Runtime) and `NSCameraUsageDescription`: without them,
+  no prompt and no picture.
+
+**Windows, panes, containers.**
+
+- **`NativeSplitView`**: panes separated by dividers, with bounds, collapsible like the Finder's
+  sidebar, keeping their size when the window resizes and their positions when it reopens. A
+  pane takes an AppKit view or a `DesktopContainer`.
+- **`NativeSheet`**: a Xojo window as a sheet, without blocking your code; the answer arrives
+  through `Closed`. A second sheet waits its turn, and a sheet can carry another one.
+- **`DesktopContainer` in AppKit views**: `NativeScrollView.SetDocumentContainer` scrolls a
+  container (`FollowsFocus` brings the field taking focus into view),
+  `NativeTableCellView.AddContainer` puts one in each cell, and `NativeControlHost.SyncContainer`
+  realigns a container with its real place — Xojo locates it in window coordinates, and its
+  canvases received wrong X/Y. **`SyncContainer` never shows a hidden view**: a collapsed pane
+  stays collapsed.
+- **`NativeCornerView`** (macOS 27): fixed, capsule, or concentric corners matching the window's.
+- **`NativeRefreshController`** (macOS 27): pull to refresh on a table, an outline, a grid or a
+  `NativeScrollView`. No effect before macOS 27.
+
+**Tables.**
+
+- **Custom cell views**, the counterpart of `DesktopTable`'s `Container` cells:
+  `CellKinds.Custom`, the `CreateCellView` and `PrepareCellView` events, the
+  `NativeTableCellView` class (`AddView` with Xojo's four `Lock` settings), and `RowForView` to
+  find the row of a control placed in a cell. Cells are reused as AppKit does; the model's text
+  still drives sorting, export and VoiceOver.
+- **`AllowElasticScrolling`** on `NativeTableView` and `NativeOutlineView`, and in the
+  `NativeTableViewControl` Inspector: False turns off the bounce at the end of scrolling.
+- **`NativeLevelIndicator.ShowsEmptyStars`**: the empty stars of the Rating style (False by
+  default, nothing changes without it).
+
+**Sidebars.**
+
+- **`ImageSize`**: your own picture larger than 18 points, a thumbnail or an avatar.
+  `NativeSidebar` makes its rows taller to match. Set it before `BuildSidebarView`.
+- **`RefuseDropOutright`**, requested by a buyer: called in `ShouldRefuseDrop`, it refuses the drop
+  for the whole sidebar, without asking again for the sidebar as a whole. For a "trash" row that
+  only takes the application's own items.
+
+**Gestures, events, sharing, menu bar.**
+
+- **`NativeGestures`**: trackpad pinch and rotation, pan, long press and multiple clicks on an
+  ordinary `DesktopCanvas`, in the canvas's coordinates.
+- **`NativeControlEvents`**: several actions on one control, each tied to a moment of the click;
+  on macOS 27, also "value changed", "primary action" and "menu about to open". The control's
+  usual action still arrives.
+- **`NativeSharingPicker`**: the Share panel on demand, under a toolbar item, a control or a view,
+  even for files still being written (`BeginPreparing`, `EndPreparing`); and
+  **`NativeMenu.AddShareItem`**, the system's Share item.
+- **`NativeStatusItem.SetPanel`**: a panel, a Xojo window, under the menu bar item (macOS 27's
+  expanded interface).
+
+**macOS 27 and macOS 26.** Every call is checked before it is made: nothing changes on older
+systems.
+
+- `Role` (`Tabs`, `ValueSelection`) on `NativeSegmentedControl`, `NativeToolbarItemGroup` and
+  `NativeSegmentedButtonControl`: as `Tabs`, VoiceOver announces tabs.
+- `NativeWorkspace`: `IsMultiTouchScreen`, `TouchSwipeNavigationEnabled`, `IgnoreGrammar` and
+  `SpellDocumentTag`, and `SetPresentation` (Dock, menu bar, hot corners disabled).
+- `BorderShape` on `NativeTextField` and `NativeSearchField` (macOS 26).
+
+**Xojo 2026r4.**
+
+- **`Picture.Template`** is honoured: `Cocoa.PictureIsTemplate` and `Cocoa.MarkTemplate`, and a
+  picture marked Template is tinted like a symbol in the toolbar, menus, buttons, sidebars,
+  tables and `NativeImageViewerControl`. Only active in the source edition compiled in Xojo
+  2026r4 (see above).
+
+**Fixed.**
+
+- **`NativeTabPanelControl` repositions its children** when `TabPosition`, `BorderType` or
+  `ControlSize` move the content area: Xojo placed them for tabs at the top, up to 26 points too
+  high.
+- **A label in a table cell** hands the click back to the table: on an already selected row, a
+  `NativeTextField` kept it.
+
+**The "unlicensed" notice** is larger (15 points). Under the IDE, it also shows for fifteen seconds
+when the key is not valid, to show what a built application will display; running from the IDE
+remains free, and `Licensed` always returns True there.
+
+**Nine more traps in the reference**, the 70th to the 78th: the children of a tab panel, Xojo
+containers in an AppKit view, `NSSplitView`, gestures, printing (two), sheets, corners, and the
+camera entitlement.
+
 ## 1.8.2 — December 10, 2026
 
 **No more IDE crash when your project has its own `NSRect`, `NSSize`… structures.**

@@ -2,6 +2,141 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
+## 1.8.3
+
+**Dix-sept classes nouvelles : une carte MapKit complète, un lecteur PDF, l'impression, la lecture
+de texte, des volets séparés, des feuilles.** Aucune signature existante ne change, mais un
+comportement change : à lire avant de mettre à jour.
+
+**À lire avant de mettre à jour.**
+
+- **`NativeControlHost.Fill` met « Allow Tab Stop » de l'ancre à False.** Cela touche toutes les
+  ancres et tous les contrôles plaçables : l'ancre Xojo restait dans l'ordre de tabulation sans
+  jamais passer le focus à la vue native, d'où un arrêt invisible à la touche Tab. Pour garder
+  l'ancien comportement, remettez `AllowTabStop` à True après `Fill`.
+- **La bibliothèque est construite avec Xojo 2026r3.1** et sert de Xojo 2025r3 à 2026r4. Mesuré :
+  construite avec 2026r4, elle ne se lierait plus dans les versions précédentes. En contrepartie,
+  la prise en charge de `Picture.Template` (plus bas) n'est active qu'avec l'édition source
+  compilée dans Xojo 2026r4.
+
+**La carte : `NativeMapView`**, avec `NativeMapPin`, `NativeMapPlace` et `NativeMapRoute` (MapKit).
+
+- Région, caméra (inclinaison, cap), plage de zoom, zone de déplacement bornée ; styles plan,
+  hybride et satellite, relief 3D, circulation, lieux de la carte par catégorie, apparence.
+- Épingles (couleur, glyphe, image, bulle, bouton (i), déplaçables, groupées, priorité), cercles,
+  tracés (tirets, géodésiques) et zones ; cadrer sur tout ou sur certains tracés.
+- Recherche de lieux, avec complétion pendant la frappe (`Complete`, `CompletionsReady`) ;
+  adresse vers coordonnées et l'inverse ; itinéraires en voiture, à pied et à vélo, avec
+  alternatives, choisis au clic sur leur ligne (`OverlayClicked`).
+- Import GeoJSON (`AddGeoJSON`) : zones avec trous et îles, lignes, points, et leurs propriétés.
+  MapKit ne fournit aucun contour de région ou de pays : un fichier GeoJSON les apporte.
+- GPX : import (`AddGPX`), export (`ExportGPX`, `SaveGPX`) qui garde l'altitude et l'heure de
+  chaque point, et profil d'altitude (`ElevationProfile`, `DrawElevationProfile`, `PointAlong`),
+  avec montée et descente.
+- Mesure de distance : `Distance`, `PathLength`, `OverlayLength`, `FormatDistance`, et une règle
+  à la souris aux points déplaçables.
+- Look Around : `FindLookAround` près d'un point ou cadré sur un lieu trouvé, la vue posée dans
+  la carte, et son image en pleine résolution (`LookAroundSnapshot`).
+- Position de l'utilisateur et suivi (`CenterOnUser`, `LocationFailed`), instantané avec
+  épingles et tracés, ouverture dans Plans. Pour la position, l'application déclare
+  `NSLocationUsageDescription` dans ses Plist Entries et le droit de localisation dans sa
+  signature, comme la démo.
+
+**Documents, impression, lecture de texte.**
+
+- **`NativePDFView`** (PDFKit) : pages, zoom par crans ou ajusté, double page, recherche et
+  surlignage, vignettes, impression.
+- **`NativePrint`** : imprimer une vue ou l'enregistrer en PDF — texte remis en page, table sur
+  plusieurs pages, canvas Xojo. Une fenêtre en mode sombre s'imprime en apparence claire.
+- **`NativeTextRecognizer`** et **`NativeRecognizedText`** (Vision) : lire le texte d'une image ou
+  d'un fichier, chercher un motif comme un numéro de série, en mode précis ou rapide, sans
+  bloquer l'interface. **`NativeCameraView`** lit en direct ce que voit la caméra. Il faut le droit
+  caméra dans la signature (Hardened Runtime) et `NSCameraUsageDescription` : sans eux, ni
+  question ni image.
+
+**Fenêtres, volets, conteneurs.**
+
+- **`NativeSplitView`** : des volets séparés par des diviseurs, bornés, repliables comme la barre
+  latérale du Finder, qui gardent leur taille quand la fenêtre change et retrouvent leurs
+  positions à la réouverture. Un volet reçoit une vue AppKit ou un `DesktopContainer`.
+- **`NativeSheet`** : une fenêtre Xojo en feuille, sans bloquer le code ; la réponse arrive par
+  `Closed`. Une deuxième feuille attend son tour, une feuille peut en porter une autre.
+- **`DesktopContainer` dans les vues AppKit** : `NativeScrollView.SetDocumentContainer` fait
+  défiler un conteneur (`FollowsFocus` amène en vue le champ qui prend le focus),
+  `NativeTableCellView.AddContainer` en pose un par cellule, et `NativeControlHost.SyncContainer`
+  recale un conteneur sur sa vraie place — Xojo le situe en coordonnées de fenêtre, et ses
+  canvas recevaient des X/Y faux. **`SyncContainer` ne montre jamais une vue cachée** : un volet
+  replié reste replié.
+- **`NativeCornerView`** (macOS 27) : des coins fixes, en capsule ou concentriques à ceux de la
+  fenêtre.
+- **`NativeRefreshController`** (macOS 27) : tirer pour rafraîchir une table, un arbre, une grille
+  ou un `NativeScrollView`. Sans effet avant macOS 27.
+
+**Tables.**
+
+- **Cellules à vue libre**, l'équivalent des cellules `Container` de `DesktopTable` :
+  `CellKinds.Custom`, les événements `CreateCellView` et `PrepareCellView`, la classe
+  `NativeTableCellView` (`AddView` avec les quatre `Lock` de Xojo), et `RowForView` pour
+  retrouver la ligne d'un contrôle posé dans une cellule. Les cellules sont réemployées comme
+  dans AppKit ; le texte du modèle sert toujours au tri, à l'export et à VoiceOver.
+- **`AllowElasticScrolling`** sur `NativeTableView` et `NativeOutlineView`, et dans l'Inspecteur de
+  `NativeTableViewControl` : False coupe le rebond en bout de défilement.
+- **`NativeLevelIndicator.ShowsEmptyStars`** : les étoiles vides du style Rating (False par
+  défaut, rien ne change sans elle).
+
+**Barres latérales.**
+
+- **`ImageSize`** : une image à soi plus grande que 18 points, une vignette ou un avatar.
+  `NativeSidebar` agrandit ses lignes d'autant. À poser avant `BuildSidebarView`.
+- **`RefuseDropOutright`**, demandé par un acheteur : appelée dans `ShouldRefuseDrop`, elle refuse
+  le dépôt pour toute la barre, sans reposer la question pour la barre entière. Pour une ligne
+  « corbeille » qui ne prend que les items de l'application.
+
+**Gestes, événements, partage, barre des menus.**
+
+- **`NativeGestures`** : pincement et rotation du trackpad, glisser, appui long et clics multiples
+  sur un `DesktopCanvas` ordinaire, en coordonnées du canvas.
+- **`NativeControlEvents`** : plusieurs actions sur un même contrôle, chacune liée à un moment du
+  clic ; sous macOS 27, aussi « valeur changée », « action principale » et « un menu va
+  s'ouvrir ». L'action habituelle continue d'arriver.
+- **`NativeSharingPicker`** : le panneau Partager à la demande, sous un item de barre d'outils, un
+  contrôle ou une vue, même pour des fichiers encore en cours d'écriture (`BeginPreparing`,
+  `EndPreparing`) ; et **`NativeMenu.AddShareItem`**, l'item Partager du système.
+- **`NativeStatusItem.SetPanel`** : un panneau, une fenêtre Xojo, sous l'item de la barre des
+  menus (l'interface étendue de macOS 27).
+
+**macOS 27 et macOS 26.** Chaque appel est testé avant d'être fait : rien ne change sur les
+systèmes plus anciens.
+
+- `Role` (`Tabs`, `ValueSelection`) sur `NativeSegmentedControl`, `NativeToolbarItemGroup` et
+  `NativeSegmentedButtonControl` : en `Tabs`, VoiceOver annonce des onglets.
+- `NativeWorkspace` : `IsMultiTouchScreen`, `TouchSwipeNavigationEnabled`, `IgnoreGrammar` et
+  `SpellDocumentTag`, et `SetPresentation` (Dock, barre des menus, coins actifs coupés).
+- `BorderShape` sur `NativeTextField` et `NativeSearchField` (macOS 26).
+
+**Xojo 2026r4.**
+
+- **`Picture.Template`** est suivi : `Cocoa.PictureIsTemplate` et `Cocoa.MarkTemplate`, et une
+  image marquée Template se teinte comme un symbole dans la barre d'outils, les menus, les
+  boutons, les barres latérales, les tables et `NativeImageViewerControl`. Actif seulement avec
+  l'édition source compilée dans Xojo 2026r4 (voir plus haut).
+
+**Corrigé.**
+
+- **`NativeTabPanelControl` replace ses enfants** quand `TabPosition`, `BorderType` ou
+  `ControlSize` déplacent la zone de contenu : Xojo les plaçait pour des onglets en haut, jusqu'à
+  26 points trop haut.
+- **Une étiquette dans une cellule de table** rend le clic à la table : sur une ligne déjà
+  sélectionnée, un `NativeTextField` le gardait.
+
+**La mention « non licencié »** est plus grande (15 points). Sous l'IDE, elle s'affiche aussi
+quinze secondes quand la clé n'est pas valide, pour montrer ce que verra une application
+construite ; l'exécution depuis l'IDE reste libre, `Licensed` y rend toujours True.
+
+**Neuf pièges de plus dans la référence**, du 70ᵉ au 78ᵉ : les enfants d'un panneau à onglets, les
+conteneurs Xojo dans une vue AppKit, `NSSplitView`, les gestes, l'impression (deux), les feuilles,
+les coins, et le droit caméra.
+
 ## 1.8.2 — 10 décembre 2026
 
 **Plus de plantage de l'IDE quand le projet a ses propres structures `NSRect`, `NSSize`…**

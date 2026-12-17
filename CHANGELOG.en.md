@@ -2,7 +2,7 @@
 
 *[Version française : [CHANGELOG.md](CHANGELOG.md)]*
 
-## 1.8.3
+## 1.8.3 — December 17, 2026
 
 **Seventeen new classes: a complete MapKit map, a PDF viewer, printing, text recognition, split
 panes, sheets.** No existing signature changes, but one behaviour does: read this before

@@ -45,7 +45,7 @@ La clé est envoyée **sous 24 heures** à compter du paiement.
 - [Référence développeur — français](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-fr.html) — [le fichier](docs/reference-fr.html)
 - [Developer reference — English](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-en.html) — [the file](docs/reference-en.html)
 
-Elle couvre les 107 classes, leurs énumérations, et surtout **69 pièges** : ceux qui ont coûté
+Elle couvre les 124 classes, leurs énumérations, et surtout **79 pièges** : ceux qui ont coûté
 cher, avec leur symptôme, qui presque toujours pointe ailleurs que la cause.
 
 L'application de démonstration en est le complément vivant : **34 pages**, chacune montrant un
@@ -61,7 +61,7 @@ vignettes, colonnes figées, largeurs qui suivent la fenêtre, menu au clic de c
 
 Xojo ne donne accès ni à `NSToolbar`, ni à `NSSplitViewController`, ni à la barre latérale
 source-list, ni aux tableaux à cellules riches, ni aux onglets de fenêtre, ni au menu Fenêtre
-du système. VDSTools compte **107 classes**, réparties par rôle :
+du système. VDSTools compte **124 classes**, réparties par rôle :
 
 | Domaine | Classes | Contenu |
 |---|--:|---|
@@ -97,8 +97,9 @@ mChrome.Title = "Mon application"
 
 ## Licence
 
-**L'exécution depuis l'IDE est libre** — le contrôle n'est même pas compilé sous l'IDE. Une
-application **construite** sans licence valide fonctionne, mais porte un filigrane.
+**L'exécution depuis l'IDE est libre** — `Licensed` y rend toujours True. Sans clé valide, la
+mention « non licencié » s'y affiche quinze secondes, pour montrer ce que verra une application
+**construite** : sans licence valide, elle fonctionne, mais porte cette mention.
 
 Les conditions d'utilisation figurent dans [CONDITIONS.md](CONDITIONS.md) — ou [en ligne](https://valdemar-vdsc.github.io/VDSTools-dist/conditions-fr.html).
 

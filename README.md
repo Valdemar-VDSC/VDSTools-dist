@@ -45,7 +45,7 @@ hours** of payment.
 - [Developer reference — English](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-en.html) — [the file](docs/reference-en.html)
 - [Référence développeur — français](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-fr.html) — [le fichier](docs/reference-fr.html)
 
-It covers the 107 classes, their enumerations, and above all **69 traps**: the ones that cost
+It covers the 124 classes, their enumerations, and above all **79 traps**: the ones that cost
 dearly, each with its symptom — which almost always points somewhere other than the cause.
 
 The demo application is its living counterpart: **34 pages**, each showing one subject with its
@@ -59,7 +59,7 @@ cell click. **Folder Tree Demo** (Cmd+6) nests folders in folders, like Mail’s
 ## What it brings
 
 Xojo exposes neither `NSToolbar`, nor `NSSplitViewController`, nor the source-list sidebar, nor
-view-based tables, nor window tabs, nor the system Window menu. VDSTools adds **107 classes**,
+view-based tables, nor window tabs, nor the system Window menu. VDSTools adds **124 classes**,
 grouped by role:
 
 | Area | Classes | Contents |
@@ -96,8 +96,9 @@ mChrome.Title = "My application"
 
 ## Licence
 
-**Running from the IDE is free** — the check is not even compiled under the IDE. A **built**
-application without a valid licence runs, but carries a watermark.
+**Running from the IDE is free** — `Licensed` always returns True there. Without a valid key, the
+"unlicensed" notice shows for fifteen seconds under the IDE, to show what a **built** application
+will display: a built application without a valid licence runs, but carries that notice.
 
 The terms are in [CONDITIONS.en.md](CONDITIONS.en.md) — or [online](https://valdemar-vdsc.github.io/VDSTools-dist/conditions-en.html).
 

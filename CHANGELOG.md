@@ -2,7 +2,7 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
-## 1.8.3
+## 1.8.3 — 17 décembre 2026
 
 **Dix-sept classes nouvelles : une carte MapKit complète, un lecteur PDF, l'impression, la lecture
 de texte, des volets séparés, des feuilles.** Aucune signature existante ne change, mais un

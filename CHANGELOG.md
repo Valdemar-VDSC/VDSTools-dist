@@ -133,9 +133,9 @@ systèmes plus anciens.
 quinze secondes quand la clé n'est pas valide, pour montrer ce que verra une application
 construite ; l'exécution depuis l'IDE reste libre, `Licensed` y rend toujours True.
 
-**Neuf pièges de plus dans la référence**, du 70ᵉ au 78ᵉ : les enfants d'un panneau à onglets, les
+**Dix pièges de plus dans la référence**, du 70ᵉ au 79ᵉ : les enfants d'un panneau à onglets, les
 conteneurs Xojo dans une vue AppKit, `NSSplitView`, les gestes, l'impression (deux), les feuilles,
-les coins, et le droit caméra.
+les coins, le droit caméra, et les fonctions C d'un framework que Xojo ne lie pas (`Soft Declare`).
 
 ## 1.8.2 — 10 décembre 2026
 

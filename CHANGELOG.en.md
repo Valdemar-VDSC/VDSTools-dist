@@ -130,9 +130,9 @@ systems.
 when the key is not valid, to show what a built application will display; running from the IDE
 remains free, and `Licensed` always returns True there.
 
-**Nine more traps in the reference**, the 70th to the 78th: the children of a tab panel, Xojo
-containers in an AppKit view, `NSSplitView`, gestures, printing (two), sheets, corners, and the
-camera entitlement.
+**Ten more traps in the reference**, the 70th to the 79th: the children of a tab panel, Xojo
+containers in an AppKit view, `NSSplitView`, gestures, printing (two), sheets, corners, the
+camera entitlement, and C functions from a framework Xojo does not link (`Soft Declare`).
 
 ## 1.8.2 — December 10, 2026
 

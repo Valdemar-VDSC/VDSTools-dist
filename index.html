@@ -79,14 +79,14 @@ footer{color:var(--muted); font-size:.82rem; margin-top:3rem; padding-top:1.5rem
   <p class="lede">Chrome de fenêtre, barre d'outils et contrôles <strong>macOS natifs</strong> pour Xojo,
   en Xojo pur. Aucun plugin, aucun framework externe, aucun Objective-C compilé : uniquement des
   <code>Declare</code>.</p>
-  <p class="meta">124 classes — 28 contrôles à poser dans l'IDE — cible macOS 15 et au-delà</p>
+  <p class="meta">125 classes — 28 contrôles à poser dans l'IDE — cible macOS 15 et au-delà</p>
 </div></header>
 
 <div class="wrap">
   <div class="cards">
     <div class="card">
       <h3>Référence développeur</h3>
-      <p>Les 124 classes, leurs énumérations et 79 pièges documentés, avec leur symptôme et leur cause.</p>
+      <p>Les 125 classes, leurs énumérations et 89 pièges documentés, avec leur symptôme et leur cause.</p>
       <a class="btn" href="docs/reference-fr.html">Français</a>
       <a class="btn" href="docs/reference-en.html">English</a>
     </div>
@@ -115,14 +115,15 @@ footer{color:var(--muted); font-size:.82rem; margin-top:3rem; padding-top:1.5rem
     Fenêtre du système. VDSTools les apporte, répartis par rôle.</p>
     <table>
       <tr><th>Domaine</th><th>Classes</th><th>Contenu</th></tr>
-      <tr><td>Fenêtre</td><td>3</td><td>Chrome <code>NSSplitViewController</code>, onglets, niveau et comportement</td></tr>
-      <tr><td>Barre latérale</td><td>4</td><td>Plate ou hiérarchique, en style source-list</td></tr>
+      <tr><td>Noyau</td><td>5</td><td>Le pont vers Objective-C, l'hébergement des vues, les couleurs système</td></tr>
+      <tr><td>Fenêtre</td><td>4</td><td>Chrome <code>NSSplitViewController</code>, onglets, niveau et comportement, feuilles</td></tr>
+      <tr><td>Barre latérale</td><td>5</td><td>Plate, hiérarchique ou en arbre, en style source-list</td></tr>
       <tr><td>Barre d'outils</td><td>7</td><td><code>NSToolbar</code> et ses types d'items, personnalisation comprise</td></tr>
-      <tr><td>Contrôles</td><td>27</td><td>Un contrôle AppKit par classe, du bouton à l'éditeur de texte riche</td></tr>
+      <tr><td>Contrôles</td><td>37</td><td>Un contrôle AppKit par classe, du bouton à l'éditeur de texte riche, au lecteur PDF et à la carte</td></tr>
       <tr><td>Contrôles plaçables</td><td>28</td><td>Ceux qu'on pose dans l'IDE, réglables dans l'inspecteur</td></tr>
-      <tr><td>Surfaces</td><td>9</td><td>Popover, alerte, menus enrichis, vibrance, cadres, 3D</td></tr>
-      <tr><td>Disposition</td><td>2</td><td><code>NSGridView</code> et <code>NSStackView</code></td></tr>
-      <tr><td>Système</td><td>17</td><td>Barre de menus, panneaux de fichiers, QuickLook, Dock, curseurs, haptique, Finder</td></tr>
+      <tr><td>Surfaces</td><td>11</td><td>Popover, alerte, menus enrichis, panneau de partage, vibrance, cadres, 3D</td></tr>
+      <tr><td>Disposition</td><td>6</td><td><code>NSGridView</code>, <code>NSStackView</code>, <code>NSScrollView</code>, <code>NSSplitView</code>, inspecteur</td></tr>
+      <tr><td>Système</td><td>22</td><td>Barre de menus, panneaux de fichiers, QuickLook, Dock, gestes, impression, lecture de texte, Finder</td></tr>
     </table>
   </section>
 
@@ -161,7 +162,7 @@ mChrome.Title = "Mon application"</pre>
     <h2>English</h2>
     <p>Native macOS window chrome, toolbar and controls for Xojo, in pure Xojo — no plugin, no external
     framework, no compiled Objective-C, only <code>Declare</code>s. Targets macOS 15 and later.</p>
-    <p>124 classes over what AppKit offers and Xojo does not expose, 28 of them controls you drop in the
+    <p>125 classes over what AppKit offers and Xojo does not expose, 28 of them controls you drop in the
     IDE. Running from the IDE is free (without a valid key, the "unlicensed" notice shows there for
     fifteen seconds); a built application needs a licence.</p>
     <p><strong>€60</strong> incl. VAT for the compiled library, <strong>€240</strong> with the source code — per

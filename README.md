@@ -45,7 +45,7 @@ hours** of payment.
 - [Developer reference — English](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-en.html) — [the file](docs/reference-en.html)
 - [Référence développeur — français](https://valdemar-vdsc.github.io/VDSTools-dist/docs/reference-fr.html) — [le fichier](docs/reference-fr.html)
 
-It covers the 124 classes, their enumerations, and above all **79 traps**: the ones that cost
+It covers the 125 classes, their enumerations, and above all **89 traps**: the ones that cost
 dearly, each with its symptom — which almost always points somewhere other than the cause.
 
 The demo application is its living counterpart: **34 pages**, each showing one subject with its
@@ -59,20 +59,20 @@ cell click. **Folder Tree Demo** (Cmd+6) nests folders in folders, like Mail’s
 ## What it brings
 
 Xojo exposes neither `NSToolbar`, nor `NSSplitViewController`, nor the source-list sidebar, nor
-view-based tables, nor window tabs, nor the system Window menu. VDSTools adds **124 classes**,
+view-based tables, nor window tabs, nor the system Window menu. VDSTools adds **125 classes**,
 grouped by role:
 
 | Area | Classes | Contents |
 |---|--:|---|
 | Core | 5 | The bridge to the Objective-C runtime, the owner registry, view hosting, system colours |
-| Window | 3 | `NSSplitViewController` as window chrome, tabs, window level and behaviour |
+| Window | 4 | `NSSplitViewController` as window chrome, tabs, window level and behaviour, sheets |
 | Sidebar | 5 | Flat, hierarchical or tree sidebar, source-list style |
 | Toolbar | 7 | `NSToolbar` and its item types, customisation sheet included |
-| Controls | 29 | One AppKit control per class, from the button to the rich text editor |
+| Controls | 37 | One AppKit control per class, from the button to the rich text editor and the PDF viewer, control events, the camera, the map |
 | Placeable controls | 28 | The ones you **drop in the IDE**: fifteen inherit from a Xojo control, thirteen host an AppKit object |
-| Surfaces | 9 | Popover, alert, rich menus, vibrancy, boxes, 3D |
-| Layout | 4 | `NSGridView` and `NSStackView` — the two controls that do away with coordinates —, `NSScrollView` around a view of your own, and a ready-to-fill inspector |
-| System | 17 | Menu bar, file panels, QuickLook, Dock, cursors, haptics, Finder |
+| Surfaces | 11 | Popover, alert, rich menus, sharing panel, vibrancy, boxes, concentric corners, 3D |
+| Layout | 6 | `NSGridView` and `NSStackView` — the two controls that do away with coordinates —, `NSScrollView` around a view of your own, a ready-to-fill inspector, pull to refresh (macOS 27), and `NSSplitView` outside the window chrome |
+| System | 22 | Menu bar, file panels, QuickLook, Dock, cursors, haptics, gestures, printing, text recognition, image metadata, Finder |
 
 ## Getting started
 

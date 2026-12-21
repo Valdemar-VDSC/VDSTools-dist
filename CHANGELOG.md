@@ -2,6 +2,96 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
+## 1.8.4 — 21 décembre 2026
+
+**`NativeTableView` réparée avec la bibliothèque compilée, et des dizaines de réglages d'AppKit que
+Xojo n'expose pas.** Si vous utilisez la bibliothèque 1.8.3 et `NativeTableView`, mettez à jour.
+Aucune signature ne change, mais trois comportements oui : à lire avant de mettre à jour.
+
+**À lire avant de mettre à jour.**
+
+- **`NativeLabelControl.LineBreakMode` tronque vraiment.** Sur un libellé Xojo, la valeur se
+  relisait mais le texte continuait d'aller à la ligne. Un libellé déjà réglé sur un mode qui
+  tronque changera donc d'aspect.
+- **`NativeColorWell.Value` et `Changed` rendent l'opacité**, qui se perdait alors que le panneau
+  des couleurs montre son curseur. Pour des couleurs toujours opaques, `SupportsAlpha = False`
+  (macOS 14).
+- **`NativePrint.Print` rend False pour un `DesktopHTMLViewer`**, sans rien imprimer : passez par
+  `PrintSheet` (voir plus bas).
+
+**Corrigé.**
+
+- **Cinq événements de `NativeTableView` arrivaient dans le mauvais gestionnaire avec la
+  bibliothèque compilée 1.8.3** : `CreateCellView`, `PrepareCellView`, `CellClicked`,
+  `ColumnClicked` et `ColumnDragged`. Les colonnes `CellKinds.Custom` restaient vides, et une
+  application lancée depuis l'IDE plantait en les affichant. Signalé par un acheteur. L'édition
+  source n'était pas touchée, et votre code n'a pas à changer. La démo 1.8.3 avait ce défaut.
+- **`NativePrint.SaveAsPDF` sur un `DesktopHTMLViewer`** rendait True et une page blanche. La page
+  web sort maintenant en entier, sur plusieurs pages. Signalé par un acheteur.
+
+**Tables, textes, libellés.**
+
+- `NativeTableView.AllowsTypeSelect` : la sélection au clavier par les premières lettres, active
+  par défaut, se coupe.
+- `NativeTextView` : `ShowFindIndicator` (la bulle jaune de la recherche), `SetParagraphStyle`
+  (interligne, espace après, retraits), `ShowCompletions`, `SetCaretColor`, `SetSelectionColors`,
+  `SetLinkStyle`, `LinkToolTips` et `GrammarChecking`. Pour la grammaire, le correcteur de macOS 27
+  n'a signalé aucune de nos phrases fautives : ne comptez pas dessus.
+- `NativeLabelControl.LineBreakStrategy` : ne plus laisser un mot seul sur la dernière ligne.
+
+**Fenêtres et barre latérale.**
+
+- `NativeWindowStyle` : exclure une fenêtre des captures et du partage d'écran
+  (`SetCaptureExcluded`), masquer ou griser un bouton de la barre de titre
+  (`SetStandardButtonHidden`, `SetStandardButtonEnabled`), savoir si elle se voit vraiment
+  (`IsVisibleOnScreen`, `IsOnActiveSpace`), la déplacer depuis une zone à soi (`PerformDrag`),
+  l'animation d'apparition et les tailles en plein écran.
+- `NativeWindowChrome` : la barre latérale se replie d'elle-même quand la fenêtre rétrécit, dès que
+  le détail a une largeur minimale (`SetMinimumWidth`) ; `SetCollapsesOnWindowResize`,
+  `SetCollapseBehavior` et `SetPreferredFraction` règlent le reste.
+
+**Menus, barre d'outils, barre des menus.**
+
+- `NativeMenu` : `SetToolTip`, `SetFont`, `MinimumWidth`, `Cancel` pour refermer un menu ouvert, et
+  `MenuBarVisible` pour masquer la barre des menus.
+- `NativeToolbar.SetCenteredItems` centre des items ; `NativeToolbarItem.SetPossibleLabels` réserve
+  la largeur du plus long libellé, et la barre ne saute plus quand il change (macOS 13).
+- `NativeStatusItem` : `AllowsRemoval`, `QuitsWhenRemoved`, et `AutosaveName` pour que l'item
+  retrouve sa place.
+
+**Couleurs, images, surfaces.**
+
+- **`NativeImageInfo`**, nouvelle classe : ce qu'un fichier image dit de lui-même — dimensions,
+  orientation, profil, date de prise de vue, appareil, réglages, position — sans décoder l'image.
+- `NativeColor.WithEffect` et `EffectValue` : les variantes pressée, désactivée ou survolée d'une
+  couleur, calculées par le système.
+- `NativeImageView` : `SetCapInsets` (image extensible), `DynamicRange` (photos HDR, macOS 14) et
+  `ShowResource`.
+- `NativeColorWell.DragColor` fait glisser une couleur ; `NativeDragSource.ReturnsOnCancel` choisit
+  si la vignette revient quand le glisser est refusé.
+- `Appearance` sur `NativeAlert` et `NativePopover` : claire ou sombre, quelle que soit la fenêtre ;
+  `NativeAlert.WindowHandle` ; `NativeVisualEffectView.SetMask` découpe une forme libre.
+
+**Fichiers, Finder, presse-papiers.**
+
+- `NativeFilePanel` : tags (`SetTags`, `Tags`), extension masquée, libellé du champ du nom, création
+  de dossiers, paquets, options iCloud. `ApplyTo`, à appeler après l'écriture, pose les tags
+  choisis sur le fichier : le panneau ne le fait pas.
+- `NativeWorkspace` : `Recycle` (mettre à la Corbeille), `OpenWith`, `DefaultApplication`,
+  `ApplicationFor`, l'application au premier plan (`FrontmostName`, `FrontmostBundleID`), et
+  `Launch` (à l'arrière-plan, masquée, en seconde instance, avec des arguments).
+- `NativePasteboard` : `WriteFiles` (des fichiers que le Finder colle), `Clear`, et, sous
+  macOS 15.4, `DetectValues` (lien, e-mail, téléphone, montant…) et `DetectContentType` (la nature
+  du fichier copié, sans le lire).
+
+**Dix pièges de plus dans la référence**, du 80ᵉ au 89ᵉ : l'ordre des événements dans une
+bibliothèque, l'impression d'une page web, l'item de barre d'état qui renaît masqué,
+`defaultParagraphStyle`, la couleur sémantique rendue transparente, le masque tiré d'une image 1x,
+le groupe d'items sans sélection, la fenêtre exclue des captures, le repli de la barre latérale, et
+le libellé Xojo qui ignore son mode de coupure. `SelectedIndex` et `SelectionMode` de
+`NativeToolbarItemGroup` y sont documentés comme sans effet. L'entrée `MaximumNumberOfLines` de
+`NativeLabelControl` est corrigée : c'est la hauteur du libellé qui coupe le texte.
+
 ## 1.8.3 — 17 décembre 2026
 
 **Dix-sept classes nouvelles : une carte MapKit complète, un lecteur PDF, l'impression, la lecture

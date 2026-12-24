@@ -7,7 +7,7 @@
 Chrome de fenêtre, barre d'outils et contrôles **macOS natifs** pour Xojo — en Xojo pur.
 Aucun plugin, aucun framework externe, aucun Objective-C compilé : uniquement des `Declare`.
 
-Cible **macOS 15** et au-delà. IDE Xojo minimum 2021r3.
+Cible **macOS 15** et au-delà. Testé avec Xojo 2025r3 à 2026r4.
 
 Ce dépôt porte la **documentation** et les **versions distribuées**. Le source de la
 bibliothèque n'y figure pas.

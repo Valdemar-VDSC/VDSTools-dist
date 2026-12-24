@@ -7,7 +7,7 @@
 Native macOS window chrome, toolbar and controls for Xojo — in pure Xojo.
 No plugin, no external framework, no compiled Objective-C: only `Declare`s.
 
-Targets **macOS 15** and later. Xojo IDE 2021r3 or newer.
+Targets **macOS 15** and later. Tested with Xojo 2025r3 to 2026r4.
 
 This repository carries the **documentation** and the **released builds**. The library source is
 not part of it.

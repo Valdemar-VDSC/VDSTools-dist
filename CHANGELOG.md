@@ -2,6 +2,51 @@
 
 *[English version: [CHANGELOG.en.md](CHANGELOG.en.md)]*
 
+## 1.8.5 — 24 décembre 2026
+
+**La barre latérale en arbre, `NativeTreeSidebar` : trois demandes d'un acheteur. Et les symboles de
+macOS 26 : dégradés et jauges.** Aucune signature ne change. Un seul comportement change, et
+seulement si vous utilisez `ShouldRefuseMove`.
+
+**À lire avant de mettre à jour.**
+
+- **`NativeTreeSidebar.ShouldRefuseMove` peut être appelé pour une place de plus.** Quand vous
+  refusez une place dans un dossier replié, ou au bout d'un dossier déplié, l'arbre vous demande
+  maintenant la place juste après ce dossier. Rendez `True` si vous n'en voulez pas non plus.
+
+**Nouveau.**
+
+- **Une place entre deux dossiers repliés.** Des dossiers qui ne se rangent qu'entre eux se glissent
+  maintenant entre deux dossiers repliés, où que soit le pointeur. Seul, AppKit n'offre cette place
+  que si le pointeur est tout à gauche.
+- **`ArrowAtEdge(item, toRight)`** sur `NativeTreeSidebar` : la flèche → ou ← n'a rien à faire sur
+  l'item choisi. Rendez `True` si vous vous en occupez, par exemple en passant le clavier au volet
+  voisin, comme les colonnes du Finder.
+- **`ShouldRefusePickUp(item)`** sur `NativeTreeSidebar` et `NativeSidebar` : un item fixe, comme une
+  corbeille, ne se laisse plus saisir.
+
+La fenêtre « Arbre de dossiers » de la démo montre les deux premiers.
+
+- **Symboles en dégradé, sous macOS 26.** `NativeImageView.SymbolGradient` pour une image,
+  `GradientIcons` pour les icônes de couleur des trois barres latérales. La couleur reste la vôtre.
+- **Jauges tracées en continu, sous macOS 26.** `NativeImageView.SymbolVariableMode` choisit comment
+  se montre la valeur d'un symbole : le trait se remplit, ou les couches s'allument une à une.
+- **`NativeSymbolEffect.SetStyle`** pose les deux sur n'importe quelle vue d'image ou bouton, et
+  `StyleAvailable` dit si le système les connaît. Avant macOS 26, les symboles restent unis.
+
+La démo les montre dans « Contrôles plaçables (fin) » et « Barre latérale ».
+
+**Corrigé.**
+
+- **`NativeColor.Value` et `NativeColor.EffectValue` en mode sombre.** Appelées hors d'un `Paint`,
+  par exemple dans l'action d'un bouton, elles rendaient la couleur du mode clair. Elles suivent
+  maintenant l'apparence de l'application. Dans un `Paint`, rien ne change.
+- **`NativeLabelControl.AllowsExpansionToolTips` ne montrait pas sa bulle.** Le texte entier d'un
+  libellé coupé apparaît maintenant au survol, et suit un texte changé en cours de route.
+- **`NativeTableView` : une ligne déplacée en mode sombre.** La carte qui suit la souris pouvait
+  avoir un fond blanc, avec un texte clair illisible. Elle suit maintenant l'apparence de la table,
+  de même que le liseré de `NativeDropView` et la sélection de `NativeCollectionView`.
+
 ## 1.8.4 — 21 décembre 2026
 
 **`NativeTableView` réparée avec la bibliothèque compilée, et des dizaines de réglages d'AppKit que

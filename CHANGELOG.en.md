@@ -2,6 +2,51 @@
 
 *[Version française : [CHANGELOG.md](CHANGELOG.md)]*
 
+## 1.8.5 — December 24, 2026
+
+**The tree sidebar, `NativeTreeSidebar`: three requests from a customer. And macOS 26 symbols:
+gradients and gauges.** No signature changes. Only one behaviour does, and only if you use
+`ShouldRefuseMove`.
+
+**Read this before updating.**
+
+- **`NativeTreeSidebar.ShouldRefuseMove` may be called for one more place.** When you refuse a place
+  inside a collapsed folder, or at the end of an expanded one, the tree now asks you about the place
+  just after that folder. Return `True` if you do not want that one either.
+
+**New.**
+
+- **A place between two collapsed folders.** Folders that may only be reordered among themselves can
+  now be dropped between two collapsed folders, wherever the pointer is. On its own, AppKit only
+  offers that place when the pointer is far to the left.
+- **`ArrowAtEdge(item, toRight)`** on `NativeTreeSidebar`: the → or ← key has nothing to do on the
+  selected item. Return `True` when you handle it, for example by moving the keyboard to the next
+  pane, as Finder's columns do.
+- **`ShouldRefusePickUp(item)`** on `NativeTreeSidebar` and `NativeSidebar`: a fixed item, such as a
+  bin, can no longer be picked up.
+
+The demo's folder tree window shows the first two.
+
+- **Gradient symbols, on macOS 26.** `NativeImageView.SymbolGradient` for an image, `GradientIcons`
+  for the coloured icons of the three sidebars. The colour is still yours.
+- **Gauges that draw continuously, on macOS 26.** `NativeImageView.SymbolVariableMode` chooses how a
+  symbol's value is shown: the stroke fills up, or the layers light one by one.
+- **`NativeSymbolEffect.SetStyle`** sets both on any image view or button, and `StyleAvailable` tells
+  whether the system knows them. Before macOS 26, symbols stay flat.
+
+The demo shows them in "Placeable controls (end)" and "Sidebar".
+
+**Fixed.**
+
+- **`NativeColor.Value` and `NativeColor.EffectValue` in dark mode.** Called outside a `Paint` event,
+  for example in a button's action, they returned the light mode colour. They now follow the
+  application's appearance. Inside `Paint`, nothing changes.
+- **`NativeLabelControl.AllowsExpansionToolTips` did not show its bubble.** The full text of a
+  truncated label now appears on hover, and follows a text changed at run time.
+- **`NativeTableView`: a row dragged in dark mode.** The card that follows the mouse could have a
+  white background, with light text nobody could read. It now follows the table's appearance, and so
+  do the border of `NativeDropView` and the selection of `NativeCollectionView`.
+
 ## 1.8.4 — December 21, 2026
 
 **`NativeTableView` repaired in the compiled library, and dozens of AppKit settings Xojo does not
